@@ -1,0 +1,56 @@
+Cloud-Init Examples:
+
+# Windows
+```
+#cloud-config
+users:
+  -
+    name: ecowan
+    gecos: 'Ecowan'
+    primary_group: Administrateurs
+    groups: 'Utilisateurs du Bureau à distance'
+    passwd: $PSSWD
+    inactive: False
+```
+
+# Ubuntu / Debian
+```
+#cloud-config
+
+runcmd:
+  - sed -i 's/^PasswordAuthentication.*$/PasswordAuthentication yes/' /etc/ssh/sshd_config.d/60-cloudimg-settings.conf 
+  - sed -i 's/^PasswordAuthentication.*$/PasswordAuthentication yes/' /etubuntuc/ssh/sshd_config 
+  - systemctl restart sshd
+
+users:
+  - default
+  - name: ecowan
+    passwd: "$PHASH"
+    shell: /bin/bash
+    lock-passwd: false
+    ssh_pwauth: True
+    chpasswd: { expire: False }
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    groups: users, admin
+
+```
+# Cent OS
+```
+#cloud-config
+
+runcmd:
+  - sed -i 's/^PasswordAuthentication.*$/PasswordAuthentication yes/' /etc/ssh/sshd_config
+  - systemctl restart sshd
+
+
+users:
+  - default
+  - name: ecowan
+    passwd: "$PHASH"
+    shell: /bin/bash
+    lock-passwd: false
+    ssh_pwauth: True
+    chpasswd: { expire: False }
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    groups: users, admin
+```
