@@ -55,3 +55,6 @@ users:
     sudo: ALL=(ALL) NOPASSWD:ALL
     groups: users, admin
 ```
+# VMware ESXi
+Doesn't work for now 
+The default username is root and the default password is set to password123!
