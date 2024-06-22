@@ -1,5 +1,6 @@
 Cloud-Init Examples:
 
+For Linux Side, it enable Password login so that the CLient can login without SSH Key
 # Windows
 ```
 #cloud-config
